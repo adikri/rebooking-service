@@ -22,8 +22,8 @@ def pick(booking, opts, client=httpx):
     try:
         r = client.post("https://openrouter.ai/api/v1/chat/completions", timeout=20,
             headers={"Authorization": f"Bearer {key}"},
-            json={"model": os.getenv("OPENROUTER_MODEL", "anthropic/claude-sonnet-4.5"),
-                  "temperature": 0, "max_tokens": 300,
+            json={"model": os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3.5-super-vl:free"),
+                  "temperature": 0, "max_tokens": 2000,
                   "provider": {"require_parameters": True},
                   "response_format": {"type": "json_schema",
                       "json_schema": {"name": "pick", "strict": True, "schema": schema}},
