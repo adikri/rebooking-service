@@ -51,3 +51,6 @@ begin
 end $$;
 revoke execute on function confirm_rebooking from public, anon, authenticated;
 grant execute on function confirm_rebooking to service_role;
+
+grant select, insert, update, delete
+  on bookings, flights, suggestions, rebookings to service_role;
